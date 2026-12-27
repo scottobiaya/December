@@ -28,16 +28,7 @@ resource "aws_instance" "example" {
   key_name = aws_key_pair.deployer.key_name
 
   user_data_replace_on_change = true
-   user_data = <<-EOF
-    #!/bin/bash
-    set -eux
-
-    snap install amazon-ssm-agent --classic
-
-    snap start amazon-ssm-agent
-
-    snap services amazon-ssm-agent
-  EOF
+   user_data = file("${path.module}/install-agent.sh")
   tags = {
     Name = "My-project"
   }
